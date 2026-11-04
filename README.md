@@ -97,6 +97,10 @@ By joining the very low volume cpdf-announce mailing list:
 
 https://groups.google.com/g/cpdf-announce/
 
+Source code
+---
+
+Cpdf is built from the code in the [camlpdf](https://github.com/johnwhitington/camlpdf.git) and [cpdf-source](https://github.com/johnwhitington/cpdf-source.git) repositories. 
 
 Support
 ---
