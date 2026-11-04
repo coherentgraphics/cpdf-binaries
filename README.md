@@ -78,10 +78,10 @@ Website:
 To Install
 ---
 
+Download by clicking on "Releases" on this GitHub page, or download manually.
+
 The program cpdf (or cpdf.exe for Windows) is a single executable with no
 dependencies. Copy it to somewhere suitable on your platform.
-
-The last version of cpdf compatible with Windows XP is v2.2.1.
 
 MacOS: The executable is codesigned, but not notarized. If it refuses to run
 the first time, go to System Preferences --> Security & Privacy and click
@@ -100,13 +100,15 @@ https://groups.google.com/g/cpdf-announce/
 Source code
 ---
 
-Cpdf is built from the code in the [camlpdf](https://github.com/johnwhitington/camlpdf.git) and [cpdf-source](https://github.com/johnwhitington/cpdf-source.git) repositories. 
+Cpdf is built from the code in the
+[camlpdf](https://github.com/johnwhitington/camlpdf.git) and
+[cpdf-source](https://github.com/johnwhitington/cpdf-source.git) repositories. 
 
 Support
 ---
 
 Raise an issue in this github repository, or email
-contact@coherentgraphics.co.uk
+[contact@coherentgraphics.co.uk](mailto:contact@coherentgraphics.co.uk)
 
 For commercial licenses, email
 [contact@coherentgraphics.co.uk](mailto:contact@coherentgraphics.co.uk) or
