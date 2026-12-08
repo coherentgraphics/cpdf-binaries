@@ -58,21 +58,22 @@ Functionality
 * Create and process PDF/UA-1 and PDF/UA-2 files
 * Process images to, for example, reduce resolution
 * Rasterize PDF files
+* Redact PDF files
 
 Documentation
 ---
 
+Manual:
+
+[https://www.coherentpdf.com/cpdfmanual/](https://www.coherentpdf.com/cpdfmanual/)
+
 PDF Manual:
 
-[http://www.coherentpdf.com/cpdfmanual.pdf](http://www.coherentpdf.com/cpdfmanual.pdf)
-
-Examples:
-
-[http://www.coherentpdf.com/usage-examples.html](http://www.coherentpdf.com/usage-examples.html)
+[https://www.coherentpdf.com/cpdfmanual.pdf](https://www.coherentpdf.com/cpdfmanual.pdf)
 
 Website:
 
-[http://www.coherentpdf.com/](http://www.coherentpdf.com)
+[https://www.coherentpdf.com/](https://www.coherentpdf.com)
 
 
 To Install

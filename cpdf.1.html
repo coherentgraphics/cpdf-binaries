@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.12.1" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Coherent Graphics Ltd" />
   <title>CPDF(1)</title>
@@ -36,27 +36,6 @@
       }
       h1 {
         font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
       }
     }
     p {
@@ -164,6 +143,12 @@
       text-decoration: none;
     }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -180,13 +165,33 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
 </head>
 <body>
 <header id="title-block-header">
 <h1 class="title">CPDF(1)</h1>
 <p class="author">Coherent Graphics Ltd</p>
-<p class="date">October 2026</p>
+<p class="date">December 2026</p>
 </header>
 <h1 id="name">NAME</h1>
 <p>cpdf - PDF command line tools.</p>
@@ -487,8 +492,8 @@ PDF for each page or each chunk of pages.</p>
 [-process-struct-trees] [-utf8] <strong>-o &lt;format&gt;</strong></p>
 <p>The output format has many options (see cpdfmanual.pdf for details).
 But the simplest is just to number the outputs in sequence. For example
-<strong>cpdf in.pdf -o out%%%.pdf</strong> will produce out001.pdf,
-out002.pdf and so on.</p>
+<strong>cpdf -split in.pdf -o out%%%.pdf</strong> will produce
+out001.pdf, out002.pdf and so on.</p>
 <dl>
 <dt><strong>-chunk</strong> &lt;n&gt;</dt>
 <dd>
@@ -524,7 +529,7 @@ cpdfmanual.pdf for details.</p>
 </dd>
 </dl>
 <h2 id="splitting-to-a-given-size">Splitting to a given size</h2>
-<p><strong>cpdf -split-max &lt;n&gt; in.pdf</strong>
+<p><strong>cpdf -split-max &lt;file size&gt; in.pdf</strong>
 [-process-struct-trees] [-utf8] <strong>-o &lt;format&gt; </strong></p>
 <p>Split the file, if possible, to a maximum file size (in bytes) for
 each output PDF. See above for format details.</p>
@@ -570,8 +575,8 @@ Chapter 8 for information on positions.</p>
 [&lt;position&gt;] [-scale-to-fit-scale &lt;scale&gt;]
 [-scale-to-fit-rotate-clockwise] [-scale-to-fit-rotate-anticlockwise]
 <strong>-o out.pdf</strong></p>
-<p>Scale pages in the given range to fit the given size e.g “a4paper” or
-“10in 7in”, without altering the aspect ratio. By default the content
+<p>Scale pages in the given range to fit the given size e.g “a4portrait”
+or “10in 7in”, without altering the aspect ratio. By default the content
 will be centered on the new page. See Chapter 8 for information on
 positions.</p>
 <dl>
@@ -602,7 +607,7 @@ out.pdf</strong></p>
 <strong>in.pdf</strong> [&lt;range&gt;] [&lt;position&gt;] [-fast]
 <strong>-o out.pdf</strong></p>
 <p>Scale the content of pages by a given factor, without changing the
-size of the page. See the end of this chapter for position.</p>
+size of the page.</p>
 <p><strong>cpdf -shift “&lt;shift x&gt; &lt;shift y&gt;”</strong>
 <strong>in.pdf</strong> [&lt;range&gt;] [-fast] <strong>-o
 out.pdf</strong></p>
@@ -861,7 +866,7 @@ bookmarks.</p>
 <dd>
 <p>Give the font size (default 12pt).</p>
 </dd>
-<dt><strong>-embed-std14</strong></dt>
+<dt><strong>-embed-std14</strong> &lt;path&gt;</dt>
 <dd>
 <p>Embed standard 14 fonts given their path (see cpdfmanual.pdf for
 details).</p>
@@ -879,9 +884,9 @@ contents to a PDF/UA-2 file to keep compatibility.</p>
 </dl>
 <h1 id="presentations">7. PRESENTATIONS</h1>
 <p><strong>cpdf -presentation in.pdf</strong> [&lt;range&gt;] <strong>-o
-out.pdf</strong> [-trans &lt;transition-name&gt;] [-duration
-&lt;float&gt;] [-vertical] [-outward] [-direction &lt;n&gt;]
-[-effect-duration &lt;float&gt;]</p>
+out.pdf</strong> [-trans &lt;transition-name&gt;] [-duration &lt;n&gt;]
+[-vertical] [-outward] [-direction &lt;n&gt;] [-effect-duration
+&lt;n&gt;]</p>
 <p>Make a slide-show presentation from a PDF.</p>
 <p><strong>-trans</strong> &lt;transition&gt;</p>
 <p>The transition style, one of <strong>Split</strong>,
@@ -937,7 +942,7 @@ will be marked as an artifact.</p>
 </dl>
 <p><strong>cpdf -combine-pages over.pdf under.pdf</strong> [-fast]
 [-prerotate] [-no-warn-rotate] [-process-struct-trees] [-underneath]
-[-stamp-scale-to-fit] <strong>-o out.pdf</strong></p>
+[-scale-stamp-to-fit] <strong>-o out.pdf</strong></p>
 <p>Combine the pages of two PDFs, page 1 of the first with page 1 of the
 second and so on.</p>
 <dl>
@@ -967,7 +972,8 @@ size&gt; &lt;y size&gt;”]</strong> [-font &lt;fontname&gt;] [-font-size
 [-outline] [-linewidth &lt;n&gt;] [-underneath]
 [-relative-to-[crop|trim|art|bleed]box] [-prerotate] [-no-warn-rotate]
 [-bates &lt;n&gt;] [-bates-at-range &lt;n&gt;] [-bates-pad-to &lt;n&gt;]
-[-opacity &lt;n&gt;] [-midline] [-topline] [-text-[90|180|270]] [-fast]
+[-opacity &lt;n&gt;] [-midline] [-topline]
+[-justify-[left|right|center]] [-text-[90|180|270]] [-fast]
 [-process-struct-trees] <strong>in.pdf</strong> [&lt;range&gt;]
 <strong>-o out.pdf</strong></p>
 <p>Add text to a PDF. Various special codes for page numbers or time and
@@ -1255,11 +1261,11 @@ pad.pdf] <strong>-o out.pdf</strong></dt>
 </dd>
 </dl>
 <p><strong>cpdf [-pad-multiple | -pad-multiple-before]</strong>
-[&lt;n&gt;] <strong>in.pdf -o out.pdf</strong></p>
+&lt;n&gt; <strong>in.pdf -o out.pdf</strong></p>
 <p>Add as many blank pages as are required before or after the original
 pages to make the file’s length a multiple of the given number of
 pages</p>
-<p><strong>cpdf [-impose &lt;pagesize&gt; | impose-xy “&lt;x&gt;
+<p><strong>cpdf [-impose &lt;pagesize&gt; | -impose-xy “&lt;x&gt;
 &lt;y&gt;”]</strong> <strong>in.pdf</strong> [-impose-columns]
 [-impose-rtl] [-impose-btt] [-impose-margin &lt;n&gt;] [-impose-spacing
 &lt;n&gt;] [-impose-linewidth &lt;n&gt;] [-fast] [-process-struct-trees]
@@ -1360,11 +1366,12 @@ position. E.g <strong>-chop-h 200pt</strong>.</p>
 <p><strong>cpdf -list-annotations in.pdf</strong> [&lt;range&gt;]</p>
 <p>List textual content of annotations to standard output. Each
 annotation is preceded by the page number and followed by a newline.</p>
-<p><strong>cpdf -list-annotations-json in.pdf</strong>
-[&lt;range&gt;]</p>
+<p><strong>cpdf -list-annotations-json in.pdf</strong> [&lt;range&gt;]
+[-annot-type &lt;subtypes&gt;] [-annot-no-type &lt;subtypes&gt;]</p>
 <p>List annotation objects in JSON format. This includes all ancillary
 objects, to support round-tripping. See cpdfmanual.pdf for full format
-details.</p>
+details. Select types to list or avoid with, for example -annot-type
+/Link or -annot-no-type /Link/Highlight.</p>
 <p><strong>cpdf -set-annotations &lt;filename&gt;</strong>
 <strong>in.pdf</strong> [&lt;range&gt;] [-underneath] <strong>-o
 out.pdf</strong></p>
@@ -1382,8 +1389,17 @@ ones.</p>
 <p>Copy annotations from <strong>from.pdf</strong> to
 <strong>to.pdf</strong>.</p>
 <p><strong>cpdf -remove-annotations in.pdf</strong> [&lt;range&gt;]
+[-annot-type &lt;subtypes&gt;] [-annot-no-type &lt;subtypes&gt;]
 <strong>-o out.pdf</strong></p>
-<p>Remove annotations from the document.</p>
+<p>Remove annotations from the document. Select types to remove or avoid
+removing with, for example -annot-type /Link or -annot-no-type
+/Link/Highlight.</p>
+<p><strong>cpdf -flatten-annotations in.pdf</strong> [&lt;range&gt;]
+[-annot-type &lt;subtypes&gt;] [-annot-no-type &lt;subtypes&gt;]
+<strong>-o out.pdf</strong></p>
+<p>Flatten annotations (bake in as page content). Select types to
+flatten or avoid flattening with, for example -annot-type /Link or
+-annot-no-type /Link/Highlight.</p>
 <h1 id="document-information-and-metadata">11. DOCUMENT INFORMATION AND
 METADATA</h1>
 <p><strong>cpdf -info[-json]</strong> <strong>in.pdf</strong> [-utf8]
@@ -1530,7 +1546,8 @@ out.pdf</strong></p>
 out.pdf</strong></p>
 <p>Set the non full screen mode for a PDF with FullScreen page mode: one
 of <strong>UseNone</strong>, <strong>UseOutlines</strong>,
-<strong>UseThumbs</strong>, <strong>UseAttachments</strong>.</p>
+<strong>UseThumbs</strong>, <strong>UseAttachments</strong>,
+<strong>UseOC</strong>.</p>
 <p><strong>cpdf -hide-toolbar &lt;true | false&gt; in.pdf -o
 out.pdf</strong></p>
 <p>Hide or reveal the viewer’s toolbar.</p>
@@ -1612,19 +1629,13 @@ range specified is disjoint, e.g “1-9, 30-40” or “odd”.</p>
 </dl>
 <p><strong>cpdf -add-page-labels-json in.json -o out.pdf</strong></p>
 <p>Add page labels from a file like that produced by
-<strong>-print-page-labels-json -include-data</strong>.</p>
+<strong>-print-page-labels-json</strong>.</p>
 <p><strong>cpdf -remove-page-labels in.pdf -o out.pdf</strong></p>
 <p>Remove the page labels.</p>
 <p><strong>cpdf -print-page-labels[-json] in.pdf</strong></p>
 <p>Print the page labels in plain text
 (<strong>-print-page-labels</strong>) or JSON
 (<strong>-print-page-labels-json</strong>) format.</p>
-<dl>
-<dt><strong>-include-data</strong></dt>
-<dd>
-<p>In JSON format, include the attachment data as well as metadata.</p>
-</dd>
-</dl>
 <p><strong>cpdf -composition[-json] in.pdf</strong></p>
 <p>Print the composition of a PDF, showing how much space is taken by
 images, fonts etc.</p>
@@ -1711,7 +1722,7 @@ as do not reach a minimum resolution.</p>
 </dd>
 </dl>
 <p><strong>cpdf -extract-images in.pdf</strong> [&lt;range&gt;] [-im
-&lt;path&gt;] [-p2p &lt;path&gt;] [-dedup | -dedup-per-page] [-raw]
+&lt;path&gt;] [-p2p &lt;path&gt;] [-dedup | -dedup-perpage] [-raw]
 [-inline] [-merge-masks] <strong>-o &lt;path&gt;</strong></p>
 <p>Extract images to a given path e.g “output/%%%”, which would create
 output/001.jpg, output/002.png and so on. JPEG, JPEG2000 and lossless
@@ -1732,7 +1743,7 @@ ImageMagick.</p>
 <p>Deduplicate images, extracting only once even if
 multiply-included.</p>
 </dd>
-<dt><strong>-dedup-per-page</strong></dt>
+<dt><strong>-dedup-perpage</strong></dt>
 <dd>
 <p>Deduplicate images, but only per-page.</p>
 </dd>
@@ -1823,7 +1834,7 @@ For a full commentary, see cpdfmanual.pdf.</p>
 <dt><strong>-1bpp-method</strong> &lt;1bppmethod&gt;</dt>
 <dd>
 <p>Specify method for 1bpp images. One of <strong>JBIG2Lossy</strong>,
-<strong>JBIG2Lossless</strong>, <strong>CCITT</strong>,
+<strong>JBIG2</strong>, <strong>CCITT</strong>,
 <strong>CCITTG4</strong>.</p>
 </dd>
 <dt><strong>-jbig2-lossy-threshold</strong> &lt;n&gt;</dt>
@@ -1842,7 +1853,7 @@ For a full commentary, see cpdfmanual.pdf.</p>
 <dt><strong>-percentage-threshold</strong> &lt;n&gt;</dt>
 <dd>
 <p>Results not below this percentage of original size discarded (default
-90).</p>
+99).</p>
 </dd>
 <dt><strong>-dpi-threshold</strong> &lt;n&gt;</dt>
 <dd>
@@ -1855,16 +1866,21 @@ no dpi threshold).</p>
 </dd>
 </dl>
 <p><strong>cpdf -rasterize in.pdf</strong> [&lt;range&gt;] [-gs
-&lt;path&gt;] [-rasterize[-gray | -1bpp | -jpeg | -jpeg-gray]]
-[-rasterize-res &lt;n&gt;] [-rasterize-jpeg-quality &lt;n&gt;]
-[-rasterize-no-antialias | -rasterize-downsample] [-rasterize-annots]
-[-rasterize-alpha] <strong>-o out.pdf</strong></p>
+&lt;path&gt;] [-gs-quiet] [-rasterize[-gray | -1bpp | -jpeg |
+-jpeg-gray]] [-rasterize-res &lt;n&gt;] [-rasterize-jpeg-quality
+&lt;n&gt;] [-rasterize-no-antialias | -rasterize-downsample]
+[-rasterize-annots] [-rasterize-alpha] [-rasterize-remake] <strong>-o
+out.pdf</strong></p>
 <p>Rasterize each page, replacing the page content with the rasterized
 version in the output PDF.</p>
 <dl>
 <dt><strong>-gs</strong> &lt;path&gt;</dt>
 <dd>
 <p>Supply path to gs.</p>
+</dd>
+<dt><strong>-gs-quiet</strong></dt>
+<dd>
+<p>Suppress gs output.</p>
 </dd>
 <dt><strong>-rasterize-gray</strong></dt>
 <dd>
@@ -1878,7 +1894,7 @@ version in the output PDF.</p>
 <dd>
 <p>Use JPEG instead of lossless compression.</p>
 </dd>
-<dt><strong>-rasterize-jpeggray</strong></dt>
+<dt><strong>-rasterize-jpeg-gray</strong></dt>
 <dd>
 <p>Use grayscale JPEG instead of lossless compression.</p>
 </dd>
@@ -1906,9 +1922,15 @@ version in the output PDF.</p>
 <dd>
 <p>Produce an alpha channel (lossless only)</p>
 </dd>
+<dt><strong>-rasterize-remake</strong></dt>
+<dd>
+<p>Create a new, plain PDF with the raster images, rather than slot them
+into the existing PDF. Add -subformat &lt;subformat&gt; [-title
+&lt;title&gt;] as usual to build a PDF/UA file.</p>
+</dd>
 </dl>
 <p><strong>cpdf -output-image in.pdf</strong> [&lt;range&gt;] [-gs
-&lt;path&gt;] [-rasterize[-gray | -1bpp | -jpeg | -jpeggray]
+&lt;path&gt;] [-rasterize[-gray | -1bpp | -jpeg | -jpeg-gray]]
 [-rasterize-res &lt;n&gt;] [-rasterize-jpeg-quality &lt;n&gt;]
 [-rasterize-no-antialias | -rasterize-downsample] [-rasterize-annots]
 [-rasterize-alpha] [-tobox &lt;boxname&gt;] <strong>-o
@@ -1946,7 +1968,7 @@ Either in plain text (<strong>-list-fonts</strong>) or JSON
 <dd>
 <p>The page from which to copy the font.</p>
 </dd>
-<dt><strong>-copy-font-name</strong> &lt;n&gt;</dt>
+<dt><strong>-copy-font-name</strong> &lt;name&gt;</dt>
 <dd>
 <p>The (PDF) name of the font.</p>
 </dd>
@@ -2011,6 +2033,16 @@ modified) output of <strong>-ocg-list-json</strong>.</p>
 <p><strong>cpdf -ocg-rename in.pdf -ocg-rename-from &lt;a&gt;
 -ocg-rename-to &lt;b&gt; -o out.pdf</strong></p>
 <p>Rename an optional content group given the old and new names.</p>
+<dl>
+<dt><strong>-ocg-rename-from</strong></dt>
+<dd>
+<p>Name to rename from.</p>
+</dd>
+<dt><strong>-ocg-rename-to</strong></dt>
+<dd>
+<p>Name to rename to.</p>
+</dd>
+</dl>
 <p><strong>cpdf -ocg-order-all in.pdf -o out.pdf</strong></p>
 <p>Ensure that every optional content group appears in the order
 list.</p>
@@ -2036,17 +2068,15 @@ out.pdf</strong></p>
 </dl>
 <p><strong>cpdf -typeset &lt;filename&gt;</strong>
 [-create-pdf-papersize &lt;papersize&gt;] [-font &lt;font&gt;]
-[-font-size &lt;n&gt;] [-subformat &lt;subformat&gt;] [-title
-&lt;string&gt;] <strong>-o out.pdf</strong></p>
+[-font-size &lt;n&gt;] [-color &lt;color&gt;] [-margin &lt;n&gt;]
+[-opacity &lt;n&gt;] [-line-spacing &lt;n&gt;] [-outline] [-linewidth
+&lt;n&gt;] [-subformat &lt;subformat&gt;] [-title &lt;string&gt;]
+<strong>-o out.pdf</strong></p>
 <p>Typeset a text file into a PDF.</p>
 <dl>
 <dt><strong>-create-pdf-papersize</strong> &lt;papersize&gt;</dt>
 <dd>
 <p>Give the paper size.</p>
-</dd>
-<dt><strong>-margin</strong> &lt;n&gt;</dt>
-<dd>
-<p>Set the margin.</p>
 </dd>
 <dt><strong>-font</strong> &lt;font&gt;</dt>
 <dd>
@@ -2055,6 +2085,26 @@ out.pdf</strong></p>
 <dt><strong>-font-size</strong> &lt;n&gt;</dt>
 <dd>
 <p>The font size (default 12pt).</p>
+</dd>
+<dt><strong>-color</strong> &lt;color&gt;</dt>
+<dd>
+<p>The text color.</p>
+</dd>
+<dt><strong>-margin</strong> &lt;n&gt;</dt>
+<dd>
+<p>Set the margin.</p>
+</dd>
+<dt><strong>-line-spacing</strong> &lt;n&gt;</dt>
+<dd>
+<p>Set line spacing.</p>
+</dd>
+<dt><strong>-outline</strong></dt>
+<dd>
+<p>Use outline text.</p>
+</dd>
+<dt><strong>-linewidth</strong> &lt;n&gt;</dt>
+<dd>
+<p>Set line width.</p>
 </dd>
 <dt><strong>-subformat</strong> &lt;subformat&gt;</dt>
 <dd>
@@ -2135,7 +2185,7 @@ information.</p>
 </dd>
 </dl>
 <p><strong>cpdf -text-width &lt;string&gt;</strong> [-font &lt;font&gt;]
-[-fontsize &lt;n&gt;]</p>
+[-font-size &lt;n&gt;]</p>
 <p>Return the width of a string of text in a one of the standard 14
 fonts. Used for calculations of text position (e.g right-alignment).</p>
 <dl>
@@ -2143,7 +2193,7 @@ fonts. Used for calculations of text position (e.g right-alignment).</p>
 <dd>
 <p>Specify the font.</p>
 </dd>
-<dt><strong>-fontsize</strong> &lt;n&gt;</dt>
+<dt><strong>-font-size</strong> &lt;n&gt;</dt>
 <dd>
 <p>Specify the font size.</p>
 </dd>
@@ -2216,12 +2266,12 @@ fonts. Used for calculations of text position (e.g right-alignment).</p>
 </dl>
 <p><strong>Path parameters</strong></p>
 <dl>
-<dt><strong>-strokecol</strong> “g” | “r g b” | “c y m k” |
+<dt><strong>-strokecol</strong> “g” | “r g b” | “c m y k” |
 &lt;namedcolour&gt;</dt>
 <dd>
 <p>Set stroke colour.</p>
 </dd>
-<dt><strong>-fillcol</strong> “g” | “r g b” | “c y m k” |
+<dt><strong>-fillcol</strong> “g” | “r g b” | “c m y k” |
 &lt;namedcolour&gt;</dt>
 <dd>
 <p>Set fill colour.</p>
@@ -2511,21 +2561,6 @@ title.</p>
 [-redact-bookmarks remove,page] <strong>-o out.pdf</strong></p>
 <p>Remove the content of the pages in the given range entirely,
 including annotations and any resources.</p>
-<dl>
-<dt><strong>-redact-structure remove,all</strong></dt>
-<dd>
-<p>Process the document’s structure tree to remove any parts which are
-marked as relating to the now-redacted pages.</p>
-</dd>
-<dt><strong>-redact-links remove,page</strong></dt>
-<dd>
-<p>Remove links pointing to this page.</p>
-</dd>
-<dt><strong>-redact-bookmarks remove,page</strong></dt>
-<dd>
-<p>Remove bookmarks pointing to this page.</p>
-</dd>
-</dl>
 <p><strong>cpdf -redact-shape</strong> &lt;rectangle&gt; [application
 options] <strong>in.pdf</strong> [&lt;range&gt;] <strong>-o
 out.pdf</strong></p>
@@ -2561,13 +2596,17 @@ below.</p>
 </dd>
 <dt><strong>-jbig2dec</strong> &lt;path&gt;</dt>
 <dd>
-<p>Supply path to JBIG2 decoder. Only required when chopping images.</p>
+<p>Supply path to JBIG2 decoder. Only required when chopping images in a
+file containing JBIG2 images, or removing images in a file containing
+lossy JBIG2 images.</p>
 </dd>
 <dt><strong>-jbig2enc</strong> &lt;path&gt;</dt>
 <dd>
-<p>Supply path to JBIG2 encoder. Only required when chopping images.</p>
+<p>Supply path to JBIG2 encoder. Only required when chopping images in a
+file containing JBIG2 images, or removing images in a file containing
+lossy JBIG2 images.</p>
 </dd>
-<dt><strong>-magick</strong> &lt;path&gt;</dt>
+<dt><strong>-im</strong> &lt;path&gt;</dt>
 <dd>
 <p>Supply path to Imagemagick. Only required when chopping images.</p>
 </dd>
@@ -2575,9 +2614,10 @@ below.</p>
 <dd>
 <p>Don’t show the redaction shape at all, just redact.</p>
 </dd>
-<dt><strong>-redact-text</strong> [remove|leave],[touches|encloses]</dt>
+<dt><strong>-redact-text</strong>
+[remove|leave],[touches|encloses|covers&lt;n&gt;]</dt>
 <dd>
-<p>Default “remove,touches”.</p>
+<p>Set text redaction specification. Default “remove,covers25”.</p>
 </dd>
 <dt><strong>-redact-images</strong>
 [remove|chop|leave],[touches|encloses|covers&lt;n&gt;]</dt>
@@ -2623,6 +2663,10 @@ defining it on the command line.</p>
 <p>Invert the redaction, leaving everything which would otherwise be
 redacted and removing everything which would otherwise be kept.</p>
 </dd>
+<dt><strong>-redact-sanitize</strong></dt>
+<dd>
+<p>Sanitize PDF after redacting. See cpdfmanual.pdf for details.</p>
+</dd>
 </dl>
 <p><strong>cpdf -annotate</strong> &lt;rectangle&gt;
 <strong>in.pdf</strong> [&lt;range&gt;] [annotation options] <strong>-o
@@ -2636,6 +2680,10 @@ out.pdf</strong></p>
 <dt><strong>-redact-outline-color</strong> &lt;color&gt;</dt>
 <dd>
 <p>Redaction annotation outline color.</p>
+</dd>
+<dt><strong>-redact-text-color</strong> &lt;color&gt;</dt>
+<dd>
+<p>Redaction annotation text color.</p>
 </dd>
 <dt><strong>-redact-opacity</strong> &lt;n&gt;</dt>
 <dd>
@@ -2657,9 +2705,9 @@ also set, intersperse with newlines not spaces.</p>
 </dd>
 <dt><strong>-font</strong></dt>
 <dd>
-<p>Set redaction annotation overlay text.</p>
+<p>Set redaction annotation overlay font.</p>
 </dd>
-<dt><strong>-fontsize</strong></dt>
+<dt><strong>-font-size</strong></dt>
 <dd>
 <p>Set redaction annotation overlay font size.</p>
 </dd>
@@ -2667,7 +2715,7 @@ also set, intersperse with newlines not spaces.</p>
 <dd>
 <p>Set redaction annotation overlay font opacity.</p>
 </dd>
-<dt><strong>-linespace</strong></dt>
+<dt><strong>-line-spacing</strong></dt>
 <dd>
 <p>Set redaction annotation overlay line spacing.</p>
 </dd>
@@ -2691,6 +2739,23 @@ also set, intersperse with newlines not spaces.</p>
 <p>Remove the structure tree from a PDF.</p>
 <p><strong>cpdf -ocg-remove in.pdf -o out.pdf</strong></p>
 <p>Remove the optional content structure from a PDF.</p>
+<p><strong>cpdf -sanitize in.pdf -o out.pdf</strong></p>
+<p>Sanitize a PDF by removing attached files, page comments, JavaScript,
+XMP metadata, plain metadata, thumbnails, link annotations and invisible
+text.</p>
+<p><strong>cpdf -redact-preset <presets> … </strong></p>
+<p>We can use <strong>-redact-preset <presets></strong> as a shorthand
+for common combinations of the options already introduced:</p>
+<p>all-content: -redact-vectors “remove,touches” -redact-images
+“remove,touches” -redact-inline-images “remove,touches”
+-redact-annotations “remove,touches”</p>
+<p>all-content-scan: -redact-vectors “remove,touches” -redact-images
+“chop” -redact-inline-images “remove,touches” -redact-annotations
+“remove,touches”</p>
+<p>process-metadata: -redact-bookmarks “remove,touches” -redact-links
+“remove,touches” -redact-structure “remove,innermost”</p>
+<p>sanitize: -redact-sanitize</p>
+<p>The list of presets is comma-separated.</p>
 <h1 id="miscellaneous">21. MISCELLANEOUS</h1>
 <p><strong>cpdf -draft</strong> <strong>in.pdf</strong> [&lt;range&gt;]
 [-boxes] [-draft-remove-only &lt;n&gt;] <strong>-o out.pdf</strong></p>
@@ -2707,16 +2772,23 @@ from, for example, <strong>-list-images-used</strong>.</p>
 </dd>
 </dl>
 <p><strong>cpdf -remove-all-text in.pdf</strong> [&lt;range&gt;]
-<strong>-o out.pdf</strong></p>
+[-only-invisible] <strong>-o out.pdf</strong></p>
 <p>Remove all text from a PDF.</p>
-<p><strong>cpdf -blacktext in.pdf</strong> [&lt;range&gt;] <strong>-o
-out.pdf</strong></p>
+<dl>
+<dt><strong>-only-invisible</strong></dt>
+<dd>
+<p>Remove only invisible text, such as that created by an OCR
+program.</p>
+</dd>
+</dl>
+<p><strong>cpdf -blacktext in.pdf</strong> [&lt;range&gt;] [-color
+&lt;color&gt;] <strong>-o out.pdf</strong></p>
 <p>Make all text black.</p>
-<p><strong>cpdf -blacklines in.pdf</strong> [&lt;range&gt;] <strong>-o
-out.pdf</strong></p>
+<p><strong>cpdf -blacklines in.pdf</strong> [&lt;range&gt;] [-color
+&lt;color&gt;] <strong>-o out.pdf</strong></p>
 <p>Make all lines black.</p>
-<p><strong>cpdf -blackfills in.pdf</strong> [&lt;range&gt;] <strong>-o
-out.pdf</strong></p>
+<p><strong>cpdf -blackfills in.pdf</strong> [&lt;range&gt;] [-color
+&lt;color&gt;] <strong>-o out.pdf</strong></p>
 <p>Make all fills black.</p>
 <p><strong>cpdf -reveal-text in.pdf</strong> [&lt;range&gt;] <strong>-o
 out.pdf</strong></p>
@@ -2755,6 +2827,12 @@ for details.</p>
 <p><strong>cpdf -remove-clipping in.pdf</strong> [&lt;range&gt;]
 <strong>-o out.pdf</strong></p>
 <p>Remove any clipping paths from a PDF.</p>
+<p><strong>cpdf -remove-page-comments in.pdf</strong> [&lt;range&gt;]
+<strong>-o out.pdf</strong></p>
+<p>Remove any internal PDF comments from the graphics streams of a
+document.</p>
+<p><strong>cpdf -remove-thumbnails in.pdf -o out.pdf</strong></p>
+<p>Remove stored page thumbnails from a PDF.</p>
 <p><strong>cpdf -obj[-json] &lt;object specification&gt;
 in.pdf</strong></p>
 <p><strong>cpdf -replace-obj &lt;object specification&gt;=&lt;object&gt;
@@ -2762,7 +2840,7 @@ in.pdf -o out.pdf</strong></p>
 <p><strong>cpdf -remove-obj &lt;object number&gt; in.pdf -o
 out.pdf</strong></p>
 <p><strong>cpdf -extract-stream[-decompress] &lt;object
-specification&gt; in.pdf -o out.dat</strong></p>
+specification&gt; in.pdf [-o out.dat | -stdout]</strong></p>
 <p><strong>cpdf -replace-stream &lt;object specification&gt;
 -replace-stream-with &lt;filename&gt; in.pdf -o out.pdf</strong></p>
 <p>Low level operations to explore and edit PDF files object-by-object.
@@ -2786,11 +2864,17 @@ output on <strong>stdout</strong>.</p>
 <p>Do not call exit() after an error.</p>
 <p><strong>cpdf -remove-stream-content in.pdf -o out.pdf</strong></p>
 <p>Remove stream content when writing.</p>
-<p><strong>cpdf -show-bboxes in.pdf</strong> [-light] <strong>-o
-out.pdf</strong></p>
-<p>Show bounding boxes of objects on page.</p>
-<p><strong>cpdf -show-bboxes-shape &lt;boxspec&gt;</strong> [-light]
+<p><strong>cpdf -show-bboxes in.pdf</strong> [&lt;range&gt;] [-light]
 <strong>-o out.pdf</strong></p>
+<p>Show bounding boxes of objects on page.</p>
+<dl>
+<dt><strong>-light</strong></dt>
+<dd>
+<p>Use lighter colours.</p>
+</dd>
+</dl>
+<p><strong>cpdf -show-bboxes-shape &lt;boxspec&gt; in.pdf</strong>
+[&lt;range&gt;] [-light] <strong>-o out.pdf</strong></p>
 <p>Show bounding boxes of objects on page which lie within a given
 rectangle “minx miny width height”.</p>
 <p><strong>cpdf -page-content in.pdf</strong> [&lt;range&gt;]
