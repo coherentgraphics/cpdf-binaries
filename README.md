@@ -111,3 +111,11 @@ Raise an issue in this github repository, or email
 For commercial licenses, email
 [contact@coherentgraphics.co.uk](mailto:contact@coherentgraphics.co.uk) or
 visit [https://www.coherentpdf.com/](https://www.coherentpdf.com/)
+
+Sponsorship
+---
+
+If you use cpdf under the AGPL and find it useful, please consider
+[sponsoring its development](https://github.com/sponsors/johnwhitington) on
+GitHub. Sponsorship is entirely voluntary and does not grant a commercial
+license. If you need one, see above.
