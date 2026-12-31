@@ -3,6 +3,8 @@
 Coherent PDF Command Line Tools Binaries
 ========================================
 
+**[Download the latest version](https://github.com/coherentgraphics/cpdf-binaries/releases/latest/download/cpdf-binaries-master.zip)**
+
 PDF Command Line Tools binaries for Linux, Mac, Windows.
 
 Cpdf is distributed under the AGPL - see LICENSE.md. If you are unable to abide
