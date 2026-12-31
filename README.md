@@ -28,7 +28,7 @@ Cpdf may be available in your package manager:
 | Linux Debian        | `apt-get install cpdf`
 | Linux Arch          | AUR package `cpdf`
 | Linux Gentoo        | `emerge app-text/cpdf`
-| Linux NixOS         | `nixshell -p OCamlPackages.cpdf`
+| Linux NixOS         | `nix-shell -p ocamlPackages.cpdf`
 | Linux Alpine        | `apk add cpdf`
 
 An unofficial third-party Android build of Cpdf can be found here:
