@@ -1,5 +1,39 @@
 # Changes
 
+## 2.9.4 (December 2026)
+
+### New features
+
+- Sanitize a document with -sanitize *
+- Sanitize after redaction with -redact-sanitize *
+- Redaction pre-sets with -redact-preset *
+- Remake the PDF when rasterizing with -rasterize-remake *
+- Remove thumbnails with -remove-thumbnails *
+- Remove page comments with -remove-page-comments *
+- Remove only invisible text with -only-invisible *
+
+### Extended features
+
+- -squeeze converts UTF16BE strings to PDFDocEncoding where possible
+- -remove-annotations can select annotations by type with -annot-type *
+- -remove-acroform now removes widget annotations too *
+- Default text redaction is now covers25 rather than touching *
+- Redaction now removes bookmarks and structure tree content *
+- Whole page redaction now removes form fields of widgets *
+- Redaction now removes metadata from redacted JPEGs *
+- Chopped images now have their alternate images removed *
+- Lossy JBIG2 images are made lossless when removing images, so shared JBIG2Globals from removed images do not remain *
+
+### Fixes
+
+- -print-font-table, -extract-font and -copy-font now accept a base font name (e.g /Times-Italic) as well as a resource name
+- Patterns inside form XObjects are no longer transformed twice when transforming pages
+- Flattened annotations are now removed from the page properly *
+- Malformed CMaps (e.g from tesseract) are now handled
+- Redaction now works on files using Adobe's predefined CJK CMaps *
+
+\* = Supported by a grant from NLnet
+
 ## 2.9.3 (October 2026)
 
 ### New features
@@ -31,7 +65,7 @@
 - Redact documents with -redact-shape *
 - Apply redaction annotations with -redact-apply *
 - Apply other annotations as redactions with -redact-apply-type *
-- Create redaction annotations with -add-annotation *
+- Create redaction annotations with -annotate *
 
 ### Fixes
 
@@ -148,7 +182,7 @@
 - PDF/UA verifier now returns extra information with most failures *
 - Font lister now returns the font itself *
 - Allow %objnum in output name for -extract-images
-- -show-boxes, -trim-marks, -table-of-contents, -add-text -add-rectangle, -impose, -twoup, -twoup-stack now preserve PDF/UA and PDF/UA-2 compatibility *
+- -show-boxes, -trim-marks, -table-of-contents, -add-text, -add-rectangle, -impose, -twoup, -twoup-stack preserve PDF/UA-1/2 *
 - Preserve PDF/UA and PDF/UA-2 when drawing on existing PDF *
 - Preserve PDF/UA and PDF/UA-2 with -stamp-on and -combine-pages *
 - Allow -scale-stamp-to-fit for -combine-pages
@@ -427,7 +461,7 @@
 - -topline in addition to -midline
 - -producer and -creator may be used to alter producer and creator in conjunction with any other operation
 - -topline and -midline now apply to stamps
-- -list-spot-colours
+- -list-spot-colors
 - -bates-at-range and -bates-pad-to
 - -print-page-labels
 - -squeeze replaces smpdf
